@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+		/>
+
+		<meta name="theme-color" content="#121212" />
+		<meta name="description" content="A Scratch-like editor for making simple, Game Boy Advance and Super Nintendo style games." />
+
+		<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+		<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+		<!-- Home Screen app on iOS. "black" gives a solid status bar with the page below it, so there is no translucent fade at the top. -->
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Nephrite" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+		<link rel="manifest" href="./manifest.json" />
+
+		<link rel="preconnect" href="https://rsms.me/" />
+		<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+		<title>Nephrite</title>
+
+		<!-- The loading screen. It is plain HTML and CSS in the page, so it shows at once, before the app's files arrive. -->
+		<style>
+			html,
+			body {
+				margin: 0;
+				background: #121212;
+			}
+			#splash {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 20px;
+				padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+				box-sizing: border-box;
+				background: #121212;
+				color: #f2f2f2;
+				font: 600 14px/1.4 "InterVariable", "Inter", system-ui, sans-serif;
+				transition: opacity 0.25s ease;
+			}
+			#splash.done {
+				opacity: 0;
+				pointer-events: none;
+			}
+			#splash svg {
+				width: 88px;
+				height: 88px;
+				border-radius: 20px;
+				animation: splash-pulse 1.6s ease-in-out infinite;
+			}
+			#splash .bar {
+				position: relative;
+				width: 120px;
+				height: 3px;
+				overflow: hidden;
+				border-radius: 2px;
+				background: #333;
+			}
+			#splash .bar::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				width: 40%;
+				border-radius: 2px;
+				background: #00a63e;
+				animation: splash-slide 1.2s ease-in-out infinite;
+			}
+			#splash .slow {
+				display: none;
+				max-width: 260px;
+				text-align: center;
+				font-weight: 400;
+				color: #a0a0a0;
+			}
+			#splash.slow-load .slow {
+				display: block;
+			}
+			@keyframes splash-pulse {
+				50% {
+					transform: scale(0.94);
+				}
+			}
+			@keyframes splash-slide {
+				from {
+					transform: translateX(-100%);
+				}
+				to {
+					transform: translateX(250%);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#splash svg,
+				#splash .bar::after {
+					animation: none;
+				}
+				#splash {
+					transition: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="splash" role="status" aria-live="polite">
+			<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+				<rect width="64" height="64" fill="#00A63E" />
+				<path
+					d="M32 12C43.0457 12 52 20.9543 52 32C52 40.201 47.0633 47.2476 40 50.334V32C40 27.5817 36.4183 24 32 24C27.5817 24 24 27.5817 24 32V50.334C16.9367 47.2476 12 40.201 12 32C12 20.9543 20.9543 12 32 12Z"
+					fill="white"
+				/>
+			</svg>
+			<div class="bar"></div>
+			<span>Loading Nephrite</span>
+			<span class="slow">This is taking a while. Check your connection, or <a href="" style="color: #00a63e">reload</a>.</span>
+			<noscript>Nephrite needs JavaScript to run.</noscript>
+		</div>
+		<script>
+			// If the app hasn't appeared after a while, say so, so the screen doesn't just spin.
+			setTimeout(() => document.getElementById("splash")?.classList.add("slow-load"), 8000);
+		</script>
+		<div id="app"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
+</html>
